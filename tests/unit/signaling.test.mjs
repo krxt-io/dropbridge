@@ -1,0 +1,37 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {memoryPads} from '../../server/pads.mjs';
+import {signalingService} from '../../server/signaling.mjs';
+import {connectionId,randomSecret} from '../../public/connect-key.js';
+import {protectNote,unlockNote,padWriteToken} from '../../public/password-note.js';
+test('password-only rendezvous protects roles, expires, and allows one receiver',async()=>{
+ let clock=Date.now();const store=memoryPads(),service=signalingService(store,{now:()=>clock});
+ const password='test-only-transfer-password',id=await connectionId(password),owner=randomSecret();
+ assert.equal(id,await connectionId(password));assert.notEqual(id,await connectionId(password+'2'));
+ const offer=await protectNote('encrypted offer',password),receiverToken=await padWriteToken(offer,password),answer=await protectNote('encrypted answer',password);
+ const call=(method,{token,data,etag,origin}={})=>service(new Request('https://app.test/api/connect?id='+id,{method,headers:{...(token?{Authorization:'Bearer '+token}:{}),...(etag?{'If-Match':etag}:{}),...(origin?{Origin:origin}:{})},body:data?JSON.stringify(data):undefined}));
+ assert.equal((await call('GET')).status,404);
+ assert.equal((await call('POST',{token:owner,data:{offer,receiverToken},origin:'https://evil.test'})).status,403);
+ assert.equal((await call('POST',{token:owner,data:{offer,receiverToken}})).status,201);
+ assert.equal((await call('POST',{token:randomSecret(),data:{offer,receiverToken}})).status,409);
+ const publicView=await (await call('GET')).json();assert.equal(publicView.receiverHash,undefined);assert.equal(publicView.ownerHash,undefined);assert.equal(publicView.answer,undefined);
+ assert.equal(await unlockNote(publicView.offer,password),'encrypted offer');
+ assert.equal((await call('PUT',{token:randomSecret(),data:{answer},etag:publicView.etag})).status,403);
+ assert.equal((await call('DELETE',{token:receiverToken})).status,403);
+ const attempts=await Promise.all([call('PUT',{token:receiverToken,data:{answer},etag:publicView.etag}),call('PUT',{token:receiverToken,data:{answer},etag:publicView.etag})]);
+ assert.deepEqual(attempts.map(r=>r.status).sort(),[200,409]);
+ assert.equal((await call('GET')).status,409);
+ const joined=await (await call('GET',{token:owner})).json();assert.equal(await unlockNote(joined.answer,password),'encrypted answer');
+ assert.equal((await call('GET',{token:randomSecret()})).status,403);
+ clock+=600001;assert.equal((await call('GET',{token:owner})).status,404);
+ assert.equal((await call('POST',{token:owner,data:{offer,receiverToken}})).status,201);
+ assert.equal((await call('DELETE',{token:owner})).status,204);assert.equal((await call('GET')).status,404);
+});
+test('signaling rejects invalid bodies and weak passwords',async()=>{
+ await assert.rejects(connectionId('short'),/12 and 128/);
+ const service=signalingService(memoryPads()),id='a'.repeat(43),token='b'.repeat(43);
+ const request=body=>new Request('https://app.test/api/connect?id='+id,{method:'POST',headers:{Authorization:'Bearer '+token},body});
+ assert.equal((await service(request('x'.repeat(65001)))).status,413);
+ assert.equal((await service(request('{}'))).status,400);
+ assert.equal((await service(new Request('https://app.test/api/connect?id=bad'))).status,400);
+});

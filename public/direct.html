@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f7f0">
+  <meta name="description" content="Move files, notes, links and code between devices, or create a QR code in your browser.">
+  <title>DropBridge — Direct Send</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/console.css?v=type-refresh1">
+  <script src="/direct.js?v=password1" defer type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-transfer" viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9a2.5 2.5 0 1 1 3 2.45c-.5.13-.5.76-.5 1.55m0 2.8h.01"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zm0 0v6h6M8 14h8m-8 3h5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4m-4 4v2"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M20 8a8.5 8.5 0 0 0-14.7-2L3 9m0-5v5h5m-4 7a8.5 8.5 0 0 0 14.7 2l2.3-3m0 5v-5h-5"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h3v3h-3zm6 2v4h-4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-7 7-1 1a3.5 3.5 0 0 0 5 5l4-4a3.5 3.5 0 0 0 0-5m2-5 1-1a3.5 3.5 0 0 0-5-5L9 6a3.5 3.5 0 0 0 0 5" transform="translate(0 -1)"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16m-10-3h4l1 3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M7 11H5v9h14v-9h-2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M8 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2M8 9h8V5H8zm0 4h8m-8 4h6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="shell header">
+      <a class="brand" href="/" aria-label="DropBridge home"><img src="/mark.svg" alt="">DropBridge</a>
+      <nav aria-label="Workspace">
+        <a class="nav-btn" href="/direct" aria-current="page">Direct Send</a>
+        <a class="nav-btn" href="/clipboard"><svg><use href="#i-clipboard"/></svg> Clipboard</a>
+        <a class="nav-btn" href="/receive"><svg><use href="#i-download"/></svg> Receive</a>
+        <a class="nav-btn" href="/qr"><svg><use href="#i-qr"/></svg> QR Studio</a>
+        <a class="nav-btn" href="/activity"><svg><use href="#i-clock"/></svg> Activity</a>
+        <a class="nav-btn" href="/guide"><svg><use href="#i-help"/></svg> Guide</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell" id="main"><section class="workspace inner-page direct-workspace" data-state="choose">
+    <header class="page-banner"><div><div class="eyebrow">DEVICE TO DEVICE</div><h1 id="direct-heading">Direct Send</h1><p>Connect with a password. Your file travels directly between devices.</p></div><div class="direct-stamp" aria-hidden="true"><svg><use href="#i-transfer"/></svg><span>DEVICE<br>TO DEVICE</span></div></header>
+    <ol class="direct-steps" aria-label="Transfer steps"><li data-step="choose" aria-current="step"><span>1</span>Choose a file</li><li data-step="pair"><span>2</span>Enter password</li><li data-step="deliver"><span>3</span>Deliver</li></ol>
+    <div class="desk direct-desk"><section class="card direct-card">
+      <div class="panel-header"><h2 id="stage-title">Prepare your delivery</h2><svg aria-hidden="true"><use href="#i-upload"/></svg></div>
+      <div id="outgoing">
+        <input type="file" id="source" class="visually-hidden" aria-label="File to send">
+        <div class="direct-drop" id="file-drop">
+          <div class="direct-file-stamp" aria-hidden="true"><svg><use href="#i-file"/></svg></div>
+          <h2>Drop a file here</h2><p>Photos, documents, videos—send it straight across.</p>
+          <button class="button dark" id="browse" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg>Choose a file</button>
+          <small>One file · Up to 1 GB</small>
+        </div>
+        <div id="file-selection" class="direct-selection" hidden><span class="selected-icon" aria-hidden="true"><svg><use href="#i-file"/></svg></span><div><strong id="file-name"></strong><span id="file-size"></span></div><button class="quiet" id="remove-file" type="button" aria-label="Remove selected file"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="transfer-password"><label for="send-password">Transfer password</label><p class="room-copy">Use a unique phrase of at least 12 characters, or generate one. Tell it only to your receiver.</p><div class="password-field"><input type="password" id="send-password" minlength="12" maxlength="128" autocomplete="new-password" placeholder="Choose a transfer password" spellcheck="false"><button class="quiet" type="button" data-show="send-password" aria-label="Show or hide transfer password">Show</button></div><button class="quiet" id="generate-password" type="button">Generate a password</button></div>
+        <div class="direct-next"><p>Keep both devices on the same Wi-Fi.</p><button class="button dark" id="invite" disabled>Start sending<svg aria-hidden="true"><use href="#i-lock"/></svg></button></div>
+      </div>
+      <div id="incoming" hidden class="direct-incoming"><div class="direct-file-stamp" aria-hidden="true"><svg><use href="#i-download"/></svg></div><h2>Enter the sender’s password</h2><p>Ask the sender to select Start sending first. Use the same password here to receive their file.</p><div class="transfer-password"><label for="receive-password">Transfer password</label><div class="password-field"><input type="password" id="receive-password" minlength="12" maxlength="128" autocomplete="off" placeholder="Enter the transfer password" spellcheck="false"><button class="quiet" type="button" data-show="receive-password" aria-label="Show or hide entered password">Show</button></div></div><button class="button dark" id="accept" disabled>Connect and receive</button><p class="room-copy">Both devices must be on the same Wi-Fi with these pages open.</p></div>
+      <div id="pairing" hidden class="password-wait"><h2>Ready on your side</h2><p>Tell the receiver your password. They can open <strong>Receive</strong> on their device and enter it—nothing to copy back.</p><label for="waiting-password">Your transfer password</label><div class="password-field"><input id="waiting-password" type="password" readonly autocomplete="off"><button class="quiet" type="button" data-show="waiting-password" aria-label="Show or hide waiting password">Show</button></div><p class="room-copy">This connection expires in 10 minutes. Only one receiver can join.</p></div>
+      <div class="direct-status"><p role="status" id="status">Choose a file to get started.</p><progress id="progress" class="progress" aria-label="Direct transfer progress" hidden></progress><p id="rate" class="room-copy"></p></div>
+      <div class="direct-finish"><a class="button dark" id="download" hidden><svg aria-hidden="true"><use href="#i-download"/></svg>Save file</a><button class="button light" id="reset" hidden>Start again</button></div>
+    </section>
+    <aside class="direct-aside"><section class="card direct-note"><h2>Before you connect</h2><ul><li><svg aria-hidden="true"><use href="#i-globe"/></svg><div><strong>Same Wi-Fi</strong><p>Connect both devices to the same network.</p></div></li><li><svg aria-hidden="true"><use href="#i-link"/></svg><div><strong>One shared password</strong><p>Choose a password here. Enter it on Receive on the other device.</p></div></li><li><svg aria-hidden="true"><use href="#i-lock"/></svg><div><strong>Keep both tabs open</strong><p>Your file travels privately between the two browsers.</p></div></li></ul><a class="text-link" href="/guide">Read the transfer guide</a></section><p class="direct-footnote">Your file is never uploaded. Encrypted connection details are stored briefly to pair the devices. If the connection drops, start again.</p></aside></div>
+  </section></main><footer class="shell footer"><span>DropBridge</span><span>Direct file transfer</span></footer></body></html>

@@ -1,0 +1,13 @@
+.openai
+.relay
+.test-relay-*
+.wrangler
+dist
+node_modules
+.env
+.env.*
+public/style.css
+public/studio.css
+public/scene.css
+public/hero.webp
+public/hero-studio.webp

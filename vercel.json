@@ -1,0 +1,51 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/direct",
+      "destination": "/direct.html"
+    },
+    {
+      "source": "/send",
+      "destination": "/direct.html"
+    },
+    {
+      "source": "/receive",
+      "destination": "/direct.html"
+    },
+    {
+      "source": "/api/transfers",
+      "destination": "/api/relay"
+    },
+    {
+      "source": "/api/transfers/:path+",
+      "destination": "/api/relay?transferPath=:path"
+    },
+    {
+      "source": "/:page(clipboard|qr|activity|guide)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; object-src 'none'"
+        }
+      ]
+    }
+  ]
+}

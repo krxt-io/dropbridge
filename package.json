@@ -1,0 +1,21 @@
+{
+  "name": "dropbridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "build:vercel": "node --check api/relay.js && node --check api/pads.js && node --check api/connect.js",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "node tests/e2e/direct.e2e.mjs",
+    "test:ui": "node tests/e2e/journey.e2e.mjs",
+    "test:pads": "node tests/e2e/notes.e2e.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

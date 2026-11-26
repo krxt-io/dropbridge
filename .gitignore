@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vercel/
+.wrangler/
+.relay/
+.test-relay-*/
+.env*
+playwright-report/
+test-results/
